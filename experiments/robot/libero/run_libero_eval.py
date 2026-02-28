@@ -11,6 +11,7 @@ import json
 import logging
 import os
 import sys
+sys.path.append("/media/lxx/Elements/project/LIBERO")
 from collections import deque
 from dataclasses import dataclass
 from enum import Enum
