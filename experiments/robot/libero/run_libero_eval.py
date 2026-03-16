@@ -11,9 +11,9 @@ import json
 import logging
 import os
 import sys
-sys.path.append("/media/lxx/Elements/project/LIBERO")
+import argparse
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from enum import Enum
 from pathlib import Path
 from typing import Optional, Union
@@ -21,10 +21,20 @@ import wandb
 import draccus
 import numpy as np
 import tqdm
-from libero.libero import benchmark
+os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ['WANDB_MODE'] = 'offline'
+os.environ['NCCL_P2P_DISABLE'] = '1'
+os.environ['NCCL_IB_DISABLE'] = '1'
 
+parser = argparse.ArgumentParser(add_help=False)
+parser.add_argument("--libero_path", default="/media/lxx/Elements/project/LIBERO")
+parser.add_argument("--project_path", default="/home/lxx/project_work/OpenVLA_oft-EMI")
+pre_args, _ = parser.parse_known_args()
+
+sys.path.append(pre_args.libero_path)
+from libero.libero import benchmark
 # Append current directory so that interpreter can find experiments.robot
-sys.path.append("../..")
+sys.path.insert(0,pre_args.project_path)
 from experiments.robot.libero.libero_utils import get_libero_dummy_action,get_libero_env,get_libero_image,get_libero_wrist_image,quat2axisangle,save_rollout_video
 from experiments.robot.openvla_utils import get_action_head,get_noisy_action_projector,get_processor,get_proprio_projector,resize_image_for_policy
 from experiments.robot.robot_utils import DATE_TIME,get_action,get_image_resize_size,get_model,invert_gripper_action,normalize_gripper_action,set_seed_everywhere
@@ -64,6 +74,8 @@ class GenerateConfig:
     #################################################################################################################
     model_family: str = "openvla"                    # Model family
     pretrained_checkpoint: Union[str, Path] = ""     # Pretrained checkpoint path
+    libero_path: str = field(default="/media/lxx/Elements/project/LIBERO")
+    project_path: str = field(default="/home/lxx/project_work/OpenVLA_oft-EMI")
 
     use_l1_regression: bool = True                   # If True, uses continuous action head with L1 regression objective
     use_diffusion: bool = False                      # If True, uses continuous action head with diffusion modeling objective (DDIM)

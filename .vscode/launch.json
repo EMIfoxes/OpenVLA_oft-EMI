@@ -60,6 +60,26 @@
                 "CUDA_VISIBLE_DEVICES": "0",
                 "PYDEVD_DISABLE_FILE_VALIDATION": "1"
             }
-        }
+        },
+        {"name": "Python torch run_libero_eval",
+            
+            "type": "debugpy",
+            "request": "launch",
+            "program": "/home/lxx/miniconda3/envs/vla-adapter/bin/torchrun",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": [
+                "--nnodes","1",
+                "--nproc-per-node","1",
+                "${file}",
+                "--libero_path","/home/lxx/project/LIBERO",
+                "--project_path","/home/lxx/project_work/OpenVLA_oft-EMI",
+                "--pretrained_checkpoint","/home/lxx/project_work/OpenVLA_oft-EMI/checkpoints/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+            ],
+            "env": {
+                "CUDA_VISIBLE_DEVICES": "0",
+                "PYDEVD_DISABLE_FILE_VALIDATION": "1"
+            }
+        },
     ]
 }
